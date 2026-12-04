@@ -31,10 +31,11 @@ app=Flask(__name__)
 app=wsgi_app=proxyfix(app.wsgi_app, x_for=1, x_proto=1, x_host=1, x_prefix=1)
 app.secret_key='code@123'
 CORS(app,supports_credentials=True,orgins=[' http://localhost:5173'])
+app.config["PREFFERED_URL_SCHEME"]='HTTPS'
 app.config['SESSION_TYPE']='filesystem'
 app.config["PERMANEMT_SESSION_LIFETIME"] = timedelta(days=1)
 app.config["SESSION_COOKIE_HTTPONLY"] = True
-app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+app.config["SESSION_COOKIE_SAMESITE"] = "NONE"
 app.config["SESSION_COOKIE_SECURE"] = False     
 app.config["UPLOAD_FLODER"]=static_path
 Session(app)
